@@ -1,0 +1,236 @@
+{
+    "input_file": "input/urls_Input.csv",
+    "output_file": "output/collected_data.final.jsonl",
+    "log_file": "logs/execution.final.log",
+    "url_column": "url",
+    "timeout": 90,
+    "request_delay": 2,
+    "max_retries": 3,
+    "max_crawl_depth": 5,
+    "max_total_pages": 1000,
+    "headers": {
+        "User-Agent": "EnglishDataCollector/1.0"
+    },
+    "respect_robots_txt": true,
+    "domain_settings": {
+        "same_domain_only": true,
+        "allow_subdomains": false,
+        "additional_domains": []
+    },
+    "url_filters": {
+        "excluded_path_keywords": [
+            "login",
+            "signup",
+            "contact",
+            "careers",
+            "accessibility",
+            "privacy",
+            "search"
+        ],
+        "excluded_extensions": [
+            ".jpg",
+            ".jpeg",
+            ".png",
+            ".gif",
+            ".svg",
+            ".mp4",
+            ".mp3",
+            ".pdf",
+            ".zip",
+            ".webp",
+            ".xlsx",
+            ".docx"
+        ],
+        "excluded_query_parameters": [
+            "search"
+        ]
+    },
+    "section_discovery": {
+        "navigation_selectors": [
+            "nav a[href]",
+            "main a[href]",
+            "[role='navigation'] a[href]"
+        ],
+        "link_selector": "a[href]"
+    },
+    "page_detection": {
+        "article_types": [
+            "article",
+            "newsarticle",
+            "blogposting",
+            "report"
+        ],
+        "metadata_selector": "meta[property='og:type']",
+        "schema_selector": "script[type='application/ld+json']"
+    },
+    "pagination": {
+        "next_selectors": [
+            "a[rel='next']",
+            "link[rel='next']",
+            "a.next",
+            "a[aria-label=\"Next page\"]",
+            ".pagination a.next",
+            ".nav-links a.next"
+        ],
+        "next_labels": [
+            "next",
+            "next page",
+            "go to next page",
+            "›",
+            "»"
+        ],
+        "max_pages_per_section": null
+    },
+    "scrolling": {
+        "mode": "auto",
+        "scroll_step": 800,
+        "wait_seconds": 2,
+        "max_scroll_attempts": 100,
+        "max_no_new_records": 3,
+        "browser_enabled": true
+    },
+    "title_selectors": [
+        "main h1",
+        "article h1",
+        "h1",
+        "title"
+    ],
+    "content_selectors": [
+        "[itemprop=\"articleBody\"]",
+        "main .entry-content",
+        "main .article-body",
+        "main article",
+        "[itemprop='articleBody']",
+        "article",
+        "main",
+        "[role='main']"
+    ],
+    "exclude_selectors": [
+        "nav",
+        "footer",
+        "script",
+        "style",
+        "aside",
+        "figure",
+        "figcaption",
+        "img",
+        "video",
+        "iframe",
+        "form",
+        "button",
+        ".advertisement",
+        ".sidebar",
+        ".social-share",
+        ".related-posts",
+        ".newsletter",
+        ".comments",
+        ".popup",
+        ".breadcrumb",
+        ".breadcrumbs",
+        ".related-content",
+        ".hds-related-content",
+        ".hds-topic-cards"
+    ],
+    "exclude_sections": [
+        "See also",
+        "References",
+        "Further reading",
+        "External links",
+        "Related articles"
+    ],
+    "extract_tags": [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+        "p",
+        "li"
+    ],
+    "text_separator": "\n\n",
+    "language_filter": {
+        "enabled": true,
+        "allowed_languages": [
+            "en"
+        ]
+    },
+    "deduplication": {
+        "url_based": true,
+        "content_based": true,
+        "hash_algorithm": "sha256"
+    },
+    "processing": {
+        "batch_size": 100,
+        "max_workers": 1
+    },
+    "validation": {
+        "required_fields": [
+            "source",
+            "title",
+            "text"
+        ],
+        "min_text_length": 100
+    },
+    "checkpoint": {
+        "enabled": true,
+        "file": "checkpoints/progress.final.json"
+    },
+    "website_overrides": {
+        "www.nasa.gov": {
+            "article_path_prefixes": [
+                "/news-release/",
+                "/article/",
+                "/blogs/"
+            ],
+            "listing_paths": [
+                "/news/",
+                "/news/recently-published/",
+                "/nasa-news-release-archive/",
+                "/nasa-blogs/",
+                "/news-release/"
+            ],
+            "listing_path_patterns": [
+                "^/\\d{4}-news-releases/?$",
+                "^/news-release/page/\\d+/?$",
+                "^/blogs/[^/]+/?$",
+                "^/blogs/[^/]+/page/\\d+/?$"
+            ],
+            "seed_paths": [
+                "/news/"
+            ],
+            "section_path_patterns": [
+                "^/\\d{4}-news-releases/?$",
+                "^/news/recently-published/?$",
+                "^/nasa-news-release-archive/?$",
+                "^/nasa-blogs/?$",
+                "^/news-release/page/\\d+/?$",
+                "^/blogs/[^/]+/?$",
+                "^/blogs/[^/]+/page/\\d+/?$"
+            ],
+            "article_path_patterns": [
+                "^/(?:news-release|article)/[^/]+/?$",
+                "^/blogs/[^/]+/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$"
+            ],
+            "section_order": [
+                "^/\\d{4}-news-releases/?$",
+                "^/news/recently-published/?$",
+                "^/nasa-blogs/?$",
+                "^/nasa-news-release-archive/?$"
+            ],
+            "nested_section_patterns": {
+                "^/nasa-news-release-archive/?$": [
+                    "^/\\d{4}-news-releases/?$"
+                ],
+                "^/nasa-blogs/?$": [
+                    "^/blogs/[^/]+/?$"
+                ]
+            },
+            "dynamic_listing_patterns": [
+                "^/\\d{4}-news-releases/?$",
+                "^/news/recently-published/?$",
+                "^/blogs/[^/]+/?$"
+            ]
+        }
+    }
+}
